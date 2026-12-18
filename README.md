@@ -4,9 +4,9 @@ PhantomGuard watches decoy files, checks downloads and helps you review suspicio
 
 ## Download and install
 
-**[Download PhantomGuard for Windows x64](https://github.com/ongitsanogu/PhantomGuard/releases/download/v0.9.7-preview.1/PhantomGuard-Setup-x64.msi)** · [Portable ZIP](https://github.com/ongitsanogu/PhantomGuard/releases/download/v0.9.7-preview.1/PhantomGuard-Portable-x64.zip) · [Release notes and checksums](https://github.com/ongitsanogu/PhantomGuard/releases/tag/v0.9.7-preview.1)
+**[Download PhantomGuard for Windows x64](https://github.com/ongitsanogu/PhantomGuard/releases/download/v0.9.8-preview.1/PhantomGuard-Setup-x64.msi)** · [Portable ZIP](https://github.com/ongitsanogu/PhantomGuard/releases/download/v0.9.8-preview.1/PhantomGuard-Portable-x64.zip) · [Release notes and checksums](https://github.com/ongitsanogu/PhantomGuard/releases/tag/v0.9.8-preview.1)
 
-Version **0.9.7 Preview 1** includes the .NET desktop runtime. Windows publisher signing is still pending. Quit an older copy from the tray before upgrading manually. Install the MSI for your Windows account or extract the entire portable ZIP into its own folder. Use one copy at a time.
+Version **0.9.8 Preview 1** includes the .NET desktop runtime. Windows publisher signing is still pending. Quit an older copy from the tray before upgrading manually. Install the MSI for your Windows account or extract the entire portable ZIP into its own folder. Use one copy at a time.
 
 [Build from source](#developer-guide) · [Test coverage and limitations](TESTING.md) · [License](LICENSE)
 
@@ -147,7 +147,7 @@ dotnet run --project EngineChecks -c Release --no-build
 dotnet run --project Checks -c Release --no-build
 dotnet run --project Checks -c Release --no-build -- --motion
 dotnet run --project Checks -c Release --no-build -- --cycle
-dotnet publish Desktop -m:1 -c Release -r win-x64 --self-contained true -o dist/0.9.7/PhantomGuard
+dotnet publish Desktop -m:1 -c Release -r win-x64 --self-contained true -o dist/0.9.8/PhantomGuard
 ```
 
 From a clean source checkout, run `.\Packaging\Build.ps1` for the complete verification and packaging process with .NET 10 and WiX 5 available on PATH. The optional parameters `-DotNet`, `-Wix` and `-PackageSource` select local tools and package caches. It runs both test suites, publishes, creates the MSI and portable archives, verifies their payloads and writes SHA256SUMS.txt. It leaves installations and security settings alone.
