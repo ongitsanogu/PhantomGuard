@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <ItemGroup>
+  <FrameworkReference Include="Microsoft.WindowsDesktop.App"/>
+  <InternalsVisibleTo Include="Checks"/>
+  <InternalsVisibleTo Include="EngineChecks"/>
+  <InternalsVisibleTo Include="ContainmentChecks"/>
+  <InternalsVisibleTo Include="ContainmentLab" Condition="'$(TwoDecoyLab)'=='true'"/>
+ </ItemGroup>
+</Project>

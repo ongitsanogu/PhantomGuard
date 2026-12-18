@@ -1,0 +1,127 @@
+<UserControl x:Class="PhantomGuard.Desktop.Wisp"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Focusable="False" IsHitTestVisible="False">
+ <UserControl.Resources>
+  <LinearGradientBrush x:Key="Rim" StartPoint=".26,0" EndPoint=".69,1">
+   <GradientStop Color="#F3EFFF" Offset="0"/><GradientStop Color="#9681C7" Offset=".22"/>
+   <GradientStop Color="#40394C" Offset=".48"/><GradientStop Color="#624B86" Offset=".76"/>
+   <GradientStop Color="#BB9BFC" Offset=".98"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Shroud" StartPoint=".62,.08" EndPoint=".26,1">
+   <GradientStop Color="#0B090E" Offset="0"/><GradientStop Color="#1C1925" Offset=".43"/>
+   <GradientStop Color="#41374F" Offset=".81"/><GradientStop Color="#120F1B" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Cloth" StartPoint=".58,0" EndPoint=".3,1">
+   <GradientStop Color="#483B5A" Offset="0"/><GradientStop Color="#231F2B" Offset=".4"/>
+   <GradientStop Color="#0E0D12" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Scarf" StartPoint=".4,0" EndPoint=".65,1">
+   <GradientStop Color="#DE797D" Offset=".02"/><GradientStop Color="#943F50" Offset=".33"/>
+   <GradientStop Color="#542432" Offset=".64"/><GradientStop Color="#260E1A" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Eye" StartPoint="0,0" EndPoint=".15,1">
+   <GradientStop Color="#FFFFFF" Offset="0"/><GradientStop Color="#F8F3FF" Offset=".6"/>
+   <GradientStop Color="#AA7FF7" Offset="1"/>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="Glow">
+   <GradientStop Color="#D2C7A9FF" Offset="0"/><GradientStop Color="#704C29AA" Offset=".5"/><GradientStop Color="#00231153" Offset="1"/>
+  </RadialGradientBrush>
+ </UserControl.Resources>
+ <Viewbox Stretch="Uniform">
+  <Canvas Width="334" Height="304">
+   <Canvas x:Name="Spirit" Width="334" Height="304">
+    <Canvas.RenderTransform>
+     <TransformGroup>
+      <RotateTransform x:Name="Sway" Angle="-3" CenterX="160" CenterY="160"/>
+      <TranslateTransform x:Name="Rise"/>
+      <TranslateTransform x:Name="Hop"/>
+     </TransformGroup>
+    </Canvas.RenderTransform>
+    <!-- Folded cloth trails the head by a fraction of a turn. -->
+    <Canvas>
+     <Canvas.RenderTransform><TransformGroup>
+      <RotateTransform x:Name="Flutter" CenterX="217" CenterY="177"/>
+      <RotateTransform x:Name="ScarfLift" CenterX="217" CenterY="177"/>
+     </TransformGroup></Canvas.RenderTransform>
+     <Path Fill="{StaticResource Scarf}" Stroke="#9D4B5F" StrokeThickness="1"
+        Data="M201 172 Q226 145 259 157 Q294 170 318 152 L300 170 L314 167 Q296 182 269 179 Q242 173 221 195 Z"/>
+     <Path Fill="#32131D" Data="M226 172 C273 157 276 182 311 159 Q288 181 262 176 L239 188Z"/>
+     <Path Fill="{StaticResource Scarf}" Stroke="#873F57" StrokeThickness="1"
+        Data="M212 181 Q253 166 271 186 Q294 209 316 200 Q304 211 289 210 L299 215 C258 218 263 190 227 200Z"/>
+     <Path Stroke="#E19392" Opacity=".7" Data="M238 156 Q253 151 268 159 M283 164 Q299 166 311 157"/>
+    </Canvas>
+    <!-- The lower edge echoes the pointed silhouette of the shield. -->
+    <Path Stroke="{StaticResource Rim}" StrokeThickness="2.5" StrokeLineJoin="Round" Fill="{StaticResource Shroud}"
+      Data="M97 152 Q155 121 219 153 Q216 208 246 230 Q258 239 274 225 Q269 250 242 247 Q246 255 260 257 Q237 272 213 254 Q189 241 178 269 L174 257 Q150 293 123 278 Q136 273 132 253 Q112 280 72 254 Q88 258 92 236 Q66 246 54 234 Q84 220 86 177 Z"/>
+    <Path Fill="#514361" Data="M106 181 Q111 248 78 256 Q109 269 126 237 L132 221 Q129 249 141 259 Q154 271 174 243 Q187 226 204 240 Q168 225 157 244 Q132 233 145 194 Z"/>
+    <Path Fill="#0A090D" Data="M178 192 C191 245 228 205 261 238 C240 238 206 222 201 254 Q184 244 178 269 C183 216 160 251 147 253 Q172 247 160 187 Z"/>
+    <Path Stroke="#BB9DFF" StrokeThickness="1.5" Opacity=".72" Data="M82 256 Q101 252 106 224 M120 263 L132 243 M143 279 Q162 277 173 252 M226 257 L241 261"/>
+    <Path Stroke="#352C45" StrokeThickness="2" Data="M130 221 Q115 256 94 259 M149 210 Q135 232 144 246"/>
+    <!-- Hood with a broken highlight and one swept-back tip. -->
+    <Canvas>
+     <Canvas.RenderTransform><TransformGroup>
+      <RotateTransform x:Name="Tilt" CenterX="149" CenterY="166"/>
+      <TranslateTransform x:Name="Nod"/>
+     </TransformGroup></Canvas.RenderTransform>
+    <Path Stroke="{StaticResource Rim}" StrokeThickness="3" StrokeLineJoin="Round"
+      Data="M120 45 Q149 21 216 17 Q197 31 200 47 C243 61 264 100 252 147 L267 171 Q233 170 211 190 Q148 215 72 178 L40 181 Q54 168 51 142 Q45 76 120 45Z">
+     <Path.Fill><RadialGradientBrush Center=".5,.75" RadiusX=".63" RadiusY=".8" GradientOrigin=".45,.69">
+      <GradientStop Color="#060609" Offset="0"/><GradientStop Color="#100F15" Offset=".5"/>
+      <GradientStop Color="#26212F" Offset=".73"/><GradientStop Color="#54485F" Offset=".89"/><GradientStop Color="#A695BC" Offset="1"/>
+     </RadialGradientBrush></Path.Fill>
+    </Path>
+    <Path Fill="#08070D" Opacity=".65" Data="M211 21 Q165 34 162 56 L190 45 L183 52 Q217 56 239 94 Q226 60 196 49 Q193 40 211 21"/>
+    <Path Stroke="#DECAFF" StrokeThickness="1.5" Opacity=".6" Data="M62 105 Q79 64 122 50 Q151 26 206 20 M246 100 Q253 119 247 140"/>
+    <Path Stroke="#AD91DB" Opacity=".45" Data="M58 132 Q58 76 132 50 M133 46 Q152 35 175 32 M192 51 L202 55"/>
+    <Path Fill="#100F17" Data="M59 166 Q80 119 69 113 Q85 89 128 81 Q102 104 90 130 Q76 163 59 166Z"/>
+    <Path Fill="#68557C" Opacity=".5" Data="M74 154 Q69 67 150 66 Q228 67 229 149 Q206 89 147 92 Q99 91 74 154"/>
+    <Path Stroke="#665778" StrokeThickness="1.5" Fill="#0E0C13" Data="M70 144 Q86 78 147 69 Q212 79 230 142 Q234 181 151 185 Q63 181 70 144Z"/>
+    <Path Data="M71 148 Q91 92 147 74 Q212 92 229 151 Q216 177 149 181 Q89 176 71 148Z">
+     <Path.Fill><RadialGradientBrush Center=".51,.6" RadiusX=".6" RadiusY=".75">
+      <GradientStop Color="#14111F" Offset="0"/><GradientStop Color="#050508" Offset=".7"/>
+      <GradientStop Color="#020205" Offset="1"/>
+     </RadialGradientBrush></Path.Fill>
+    </Path>
+    <Path Stroke="#DBC4FF" StrokeThickness="1.6" Opacity=".78" Data="M76 128 Q96 84 146 69 Q164 72 183 84"/>
+    <Path Fill="#020206" Opacity=".56" Data="M74 144 Q104 101 148 87 Q192 101 223 137 Q188 84 148 74 Q101 88 74 144Z"/>
+    <Path Stroke="#D5BEDC" StrokeThickness="1.5" Opacity=".74" Data="M211 72 L200 83 M216 77 L205 88 M220 83 L210 94"/>
+    <Canvas x:Name="Face">
+     <Canvas.RenderTransform><TransformGroup>
+      <TranslateTransform x:Name="Look"/>
+      <TranslateTransform x:Name="Gaze"/>
+     </TransformGroup></Canvas.RenderTransform>
+     <Canvas x:Name="Eyes">
+      <Canvas.RenderTransform><ScaleTransform x:Name="Blink" CenterY="134"/></Canvas.RenderTransform>
+      <Ellipse Width="59" Height="66" Canvas.Left="87" Canvas.Top="102" Fill="{StaticResource Glow}"/>
+      <Ellipse Width="59" Height="66" Canvas.Left="146" Canvas.Top="102" Fill="{StaticResource Glow}"/>
+      <Path x:Name="LeftEye" Data="M110 128 Q113 118 120 124 Q126 132 121 144 Q118 151 113 145 Q108 138 110 128Z" Fill="{StaticResource Eye}"/>
+      <Path x:Name="RightEye" Data="M170 127 Q175 119 181 125 Q184 135 178 145 Q173 151 170 142 Q167 134 170 127Z" Fill="{StaticResource Eye}"/>
+     </Canvas>
+     <Path x:Name="Rest" Visibility="Hidden" Stroke="#C7B4DA" StrokeThickness="4.25" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M104 137 Q115 148 126 137 M165 137 Q176 148 187 137"/>
+     <Path x:Name="Happy" Opacity="0" Stroke="#ECE0FF" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M105 139 Q115 119 126 139 M165 139 Q176 119 186 139"/>
+    </Canvas>
+    </Canvas>
+    <!-- Crimson stitching and Wisp's shield seal. -->
+    <Path Fill="{StaticResource Scarf}" Stroke="#B86879" StrokeThickness="1.4" Data="M73 166 Q148 191 225 167 Q245 184 218 198 Q143 216 83 189Z"/>
+    <Path Fill="#2D121D" Data="M81 177 Q156 197 221 176 Q191 193 141 194 Q109 193 86 185Z"/>
+    <Path Stroke="#F58992" Opacity=".55" Data="M80 170 Q111 181 134 180 M195 177 L220 170 M105 191 L131 196"/>
+    <Path Fill="#100B13" Data="M174 182 L192 174 L212 181 L211 199 Q204 216 193 219 Q178 213 175 198 Z"/>
+    <Path Fill="#433445" Stroke="#BF9A88" StrokeThickness="2.7" Data="M177 184 L192 178 L208 184 L207 197 Q204 207 192 214 Q180 207 178 197 Z"/>
+    <Path Fill="#E3BF9D" Data="M192 183 Q193 193 202 194 Q193 197 192 207 Q190 197 182 194 Q190 192 192 183"/>
+    <!-- Separate wraith sleeves, animated independent of the cloak. -->
+    <Path Fill="{StaticResource Cloth}" Stroke="#7F6C92" StrokeThickness="1.6" Data="M91 188 C61 182 44 179 36 201 Q59 191 63 213 L53 209 Q71 245 97 214Z"/>
+    <Path Stroke="#DBBEFA" Opacity=".5" Data="M39 199 Q54 181 81 192 M80 225 L93 214"/>
+    <Canvas>
+     <Canvas.RenderTransform><TransformGroup>
+      <RotateTransform x:Name="Wave" CenterX="224" CenterY="215"/>
+      <RotateTransform x:Name="Greeting" CenterX="224" CenterY="215"/>
+     </TransformGroup></Canvas.RenderTransform>
+     <Path Fill="{StaticResource Cloth}" Stroke="#9782B5" StrokeThickness="1.4" Data="M213 200 C227 181 239 190 245 166 L251 180 Q266 161 250 149 Q280 155 268 192 Q254 228 227 221 Z"/>
+     <Path Fill="#78618C" Opacity=".55" Data="M246 207 Q265 193 264 174 Q262 184 251 191 L251 184 L238 196 Z"/>
+     <Path Stroke="#DDC9FF" Opacity=".63" Data="M257 152 Q281 169 263 202"/>
+    </Canvas>
+   </Canvas>
+  </Canvas>
+ </Viewbox>
+</UserControl>

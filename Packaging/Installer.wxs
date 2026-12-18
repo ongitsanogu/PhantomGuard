@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <?define Version = "0.9.6" ?>
+  <Package Name="PhantomGuard Desktop Preview" Manufacturer="PhantomGuard" Version="$(var.Version)"
+           UpgradeCode="4A6D2832-477A-4E1A-9B9E-28D97A151AE4" Scope="perUser" InstallerVersion="500">
+    <SummaryInformation Description="Local monitoring and file review for Windows" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of PhantomGuard is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="Wisp.ico" SourceFile="Desktop\Wisp.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Wisp.ico" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="PhantomGuard" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component Id="Desktop" Guid="E70D018C-7665-4A77-9927-6CB3F9570F9A">
+        <RegistryValue Root="HKCU" Key="Software\PhantomGuard\Setup" Name="Version" Value="[ProductVersion]" Type="string" KeyPath="yes"/>
+        <File Id="AppExe" Source="dist\$(var.Version)\PhantomGuard\PhantomGuard.exe"/>
+        <Shortcut Id="Launch" Directory="ProgramMenuFolder" Name="PhantomGuard" Target="[#AppExe]" WorkingDirectory="INSTALLFOLDER" Icon="Wisp.ico" />
+        <RemoveFolder Id="RemoveApp" Directory="INSTALLFOLDER" On="uninstall"/>
+      </Component>
+      <Files Include="..\dist\$(var.Version)\PhantomGuard\**">
+        <Exclude Files="..\dist\$(var.Version)\PhantomGuard\PhantomGuard.exe"/>
+        <Exclude Files="..\dist\$(var.Version)\PhantomGuard\**\*.pdb"/>
+      </Files>
+    </ComponentGroup>
+    <Feature Id="Product" Title="PhantomGuard" Level="1"><ComponentGroupRef Id="AppFiles"/></Feature>
+  </Package>
+</Wix>

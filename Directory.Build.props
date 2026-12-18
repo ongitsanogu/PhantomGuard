@@ -1,0 +1,15 @@
+<Project>
+ <PropertyGroup>
+  <TargetFramework>net10.0-windows</TargetFramework>
+  <Nullable>enable</Nullable>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <Version>0.9.6-preview.1</Version>
+  <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+  <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  <ServerGarbageCollection>false</ServerGarbageCollection>
+  <TieredCompilation>false</TieredCompilation>
+  <DebugType>embedded</DebugType>
+  <DebugType Condition="'$(Configuration)'=='Release'">none</DebugType>
+  <PathMap Condition="'$(Configuration)'=='Release'">$(MSBuildThisFileDirectory)=/_/</PathMap>
+ </PropertyGroup>
+</Project>

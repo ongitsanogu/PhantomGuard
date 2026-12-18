@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <OutputType>WinExe</OutputType>
+  <UseWPF>true</UseWPF>
+  <ApplicationIcon>Wisp.ico</ApplicationIcon>
+  <Description>PhantomGuard desktop protection companion</Description>
+  <StartupObject>PhantomGuard.Desktop.Entry</StartupObject>
+  <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+ </PropertyGroup>
+ <ItemGroup>
+  <Using Include="System.IO"/>
+  <ProjectReference Include="../Guard/Guard.csproj"/>
+  <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7"/>
+  <InternalsVisibleTo Include="Checks"/>
+  <InternalsVisibleTo Include="ContainmentLab" Condition="'$(TwoDecoyLab)'=='true'"/>
+ </ItemGroup>
+</Project>

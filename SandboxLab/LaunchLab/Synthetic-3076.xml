@@ -1,0 +1,17 @@
+<!-- Synthetic classifier input only. No Windows policy observation. -->
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <Provider Name="Microsoft-Windows-CodeIntegrity" Guid="{4ee76bd8-3cf4-44a0-a0ac-3937643e37a3}"/>
+    <EventID>3076</EventID>
+    <TimeCreated SystemTime="2026-12-15T12:00:01.0000000Z"/>
+    <EventRecordID>3076</EventRecordID>
+    <Channel>Microsoft-Windows-CodeIntegrity/Operational</Channel>
+  </System>
+  <EventData>
+    <Data Name="File Name">C:\Lab\Target.exe</Data>
+    <Data Name="PolicyGUID">{11111111-2222-3333-4444-555555555555}</Data>
+    <Data Name="SI Signing Scenario">1</Data>
+    <Data Name="SHA256 Flat Hash Size">32</Data>
+    <Data Name="SHA256 Flat Hash">9DF0CAC4B330FD58A690E680888471340BB13D225BC03E31E598BE9D0A8FC45F</Data>
+  </EventData>
+</Event>

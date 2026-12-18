@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <!-- Reuse the desktop's existing friend assembly in a separate output directory. -->
+    <AssemblyName>Checks</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Desktop/PhantomGuard.csproj"/>
+  </ItemGroup>
+</Project>

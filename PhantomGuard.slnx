@@ -1,0 +1,12 @@
+<Solution>
+ <Project Path="Guard/Guard.csproj" />
+ <Project Path="Desktop/PhantomGuard.csproj" />
+ <Project Path="Checks/Checks.csproj" />
+ <Project Path="EngineChecks/EngineChecks.csproj" />
+ <Project Path="ContainmentChecks/ContainmentChecks.csproj" />
+ <Project Path="SandboxLab/Control/PGOther.csproj" />
+ <Project Path="FileReportChecks/FileReportChecks.csproj" />
+ <Project Path="NotificationChecks/NotificationChecks.csproj" />
+ <Project Path="Icon/BuildIcon.csproj" />
+ <Project Path="Packaging/Release.csproj" />
+</Solution>
