@@ -12,6 +12,7 @@ internal static class Entry
     [STAThread]
     public static int Main(string[] args)
     {
+        if(args is ["--finish-portable",var pid,var started])return UpdateInstall.Finish(pid,started);
         if(args.Length==2&&args[0]=="--read-test")
         {
             try {return Probe.ReadProbe(GuardPaths.Profile,args[1])?0:1;}
@@ -46,7 +47,7 @@ internal static class Entry
     }
 }
 
-internal sealed class GuardApp : Application
+internal sealed partial class GuardApp : Application
 {
     readonly GuardSession session;
     MainWindow? dashboard;
@@ -86,6 +87,7 @@ internal sealed class GuardApp : Application
         session.Recorded+=Record;
         session.Changed+=HealthChanged;
         session.Begin();
+        if(session.Root.Equals(GuardPaths.Profile,StringComparison.OrdinalIgnoreCase))BeginUpdates();
         bool interrupted=ReaderRecovery.For(session).Pending;
         if(interrupted)session.Log(Kind.System,Level.Warning,"Review previous reader session",ReaderRecovery.Warning);
         RefreshTray();
@@ -265,6 +267,7 @@ internal sealed class GuardApp : Application
     protected override void OnExit(ExitEventArgs e)
     {
         exiting=true;
+        EndUpdates();
         release.Stop();
         session.Recorded-=Record;
         session.Changed-=HealthChanged;

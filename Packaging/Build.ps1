@@ -33,6 +33,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'File report checks failed.' }
     & '.\NotificationChecks\bin\Release\net10.0-windows\Checks.exe'
     if ($LASTEXITCODE -ne 0) { throw 'Notification checks failed.' }
+    & '.\Checks\bin\Release\net10.0-windows\Checks.exe' --update-checks
+    if ($LASTEXITCODE -ne 0) { throw 'Update checks failed.' }
     & '.\Checks\bin\Release\net10.0-windows\Checks.exe'
     if ($LASTEXITCODE -ne 0) { throw 'Interface checks failed.' }
     & $DotNet publish Desktop @parameters -r win-x64 --self-contained true -o $output

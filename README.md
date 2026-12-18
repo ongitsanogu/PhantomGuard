@@ -4,9 +4,9 @@ PhantomGuard watches decoy files, checks downloads and helps you review suspicio
 
 ## Download and install
 
-**[Download PhantomGuard for Windows x64](https://github.com/ongitsanogu/PhantomGuard/releases/download/v0.9.6-preview.1/PhantomGuard-Setup-x64.msi)** · [Portable ZIP](https://github.com/ongitsanogu/PhantomGuard/releases/download/v0.9.6-preview.1/PhantomGuard-Portable-x64.zip) · [Release notes and checksums](https://github.com/ongitsanogu/PhantomGuard/releases/tag/v0.9.6-preview.1)
+**[Download PhantomGuard for Windows x64](https://github.com/ongitsanogu/PhantomGuard/releases/download/v0.9.7-preview.1/PhantomGuard-Setup-x64.msi)** · [Portable ZIP](https://github.com/ongitsanogu/PhantomGuard/releases/download/v0.9.7-preview.1/PhantomGuard-Portable-x64.zip) · [Release notes and checksums](https://github.com/ongitsanogu/PhantomGuard/releases/tag/v0.9.7-preview.1)
 
-Version **0.9.6 Preview 1** is unsigned and includes the .NET desktop runtime. Quit older copies from the tray before upgrading. Install the MSI for your Windows account or extract the entire portable ZIP. Use one copy at a time.
+Version **0.9.7 Preview 1** includes the .NET desktop runtime. Windows publisher signing is still pending. Quit an older copy from the tray before upgrading manually. Install the MSI for your Windows account or extract the entire portable ZIP into its own folder. Use one copy at a time.
 
 [Build from source](#developer-guide) · [Test coverage and limitations](TESTING.md) · [License](LICENSE)
 
@@ -16,7 +16,18 @@ Version **0.9.6 Preview 1** is unsigned and includes the .NET desktop runtime. Q
 
 *The dashboard uses synthetic test data.*
 
-## What's new
+## Updates
+
+After setup, PhantomGuard checks GitHub once a day while running, including in the tray. Open **Settings → Updates** to turn off automatic checks, check manually or view all releases. A new verified version appears on Overview and in Settings. Preview builds include newer previews. A failed check leaves monitoring running and shows the status in Settings.
+
+Choose **Download and install**, then confirm the version. PhantomGuard downloads only after approval. It verifies a pinned RSA-PSS signature covering the version, package name, size and SHA-256 digest, then checks the downloaded bytes. Windows may still report an unknown publisher. Versions before 0.9.7 need one manual upgrade.
+
+- **Portable ZIP** — Keep the app in a dedicated local folder. The updater closes the current copy, keeps the old folder beside it as a backup and reopens the new version at the same path. Keep personal files outside that folder.
+- **MSI** — The app opens Windows Installer and closes. Finish setup, then reopen PhantomGuard from Start.
+
+Run updates as a standard user. Review open incidents and stop experimental response sessions first. Monitoring pauses during the restart. Preferences and encrypted quarantine remain in the separate Windows profile. GitHub receives standard web request information including your IP address. Update requests never include monitored files or Activity.
+
+## Downloads
 
 Routine checks, incomplete checks without a risk finding, and missing or offline-unverified signatures appear in **Activity → Downloads**. They stay out of the default feed, recent activity, bell and popups. Detections, signature mismatches, suspicious file content, Windows blocks and quarantine actions remain visible. An incomplete check leaves the file unverified.
 
@@ -87,7 +98,7 @@ If you already ran a suspected RAT, save your work and use [Microsoft Defender O
 - **Settings → Protection controls → Choose files** opens the decoy library. A new setup offers 28 files in five groups. Existing profiles keep their previous selection. Choose **Sessions** for cookies.txt, cookies.json, discordtoken.txt, Discord Backup.json and sessions.csv. **All 28** selects every group. Review the folder and choose **Apply changes** to activate your selection.
 - Every session export is fictional and unusable. PhantomGuard never needs your cookies, tokens or seed words, and never modifies a browser, wallet or Discord profile. A program that skips the decoy folder will not trigger these markers. Backup clients, indexers and security software can read them too.
 - **Edit rules** changes the grouping window, distinct-file threshold, repeat delay, sign-in interval and warning priority. **Minimal history** hides the detail field in new decoy, sign-in, Defender, scan and download records. It leaves prior entries and event titles intact.
-- **On this PC** explains storage and cloud choices. PhantomGuard has no remote service. Windows and your antivirus retain their own network and sample-submission settings. This does not disconnect the PC or limit internet access for other apps.
+- **On this PC** explains storage and cloud choices. Automatic update checks can be disabled under Settings. Windows and your antivirus retain their own network and sample-submission settings.
 - Wisp reacts to clicks and follows the pointer inside his button. His 40 awake and 10 resting lines shuffle independently, without a dialogue log. Settings → Motion disables movement and keeps dialogue available.
 
 ## Other controls and limits
@@ -112,7 +123,7 @@ If you already ran a suspected RAT, save your work and use [Microsoft Defender O
 
 ## Local data and leaving the app
 
-PhantomGuard uses the current user’s Local AppData subfolder named PhantomGuard. No accounts, telemetry, online reputation service or automatic updates. Windows, Defender and other installed antivirus providers retain their own network and sample-submission settings.
+PhantomGuard uses the current user’s Local AppData subfolder named PhantomGuard. No accounts, telemetry or online reputation service. Update preferences and the last check are stored separately in `updates-v1.json`. Windows, Defender and other installed antivirus providers retain their own network and sample-submission settings.
 
 The timeline stores filenames and event details according to the selected privacy settings. Catch-up stores hashes of names, size and timestamps in SQLite. They are used for repeat-work checks for up to seven days. It does not skip live file notifications using this index. The optional sign-in comparison uses salted fingerprints of the last list and ignores a baseline older than seven days. Disable the respective feature or clear local history to reset these comparisons. Resetting receipts can cause recent files to be checked again.
 
@@ -136,7 +147,7 @@ dotnet run --project EngineChecks -c Release --no-build
 dotnet run --project Checks -c Release --no-build
 dotnet run --project Checks -c Release --no-build -- --motion
 dotnet run --project Checks -c Release --no-build -- --cycle
-dotnet publish Desktop -m:1 -c Release -r win-x64 --self-contained true -o dist/0.9.6/PhantomGuard
+dotnet publish Desktop -m:1 -c Release -r win-x64 --self-contained true -o dist/0.9.7/PhantomGuard
 ```
 
 From a clean source checkout, run `.\Packaging\Build.ps1` for the complete verification and packaging process with .NET 10 and WiX 5 available on PATH. The optional parameters `-DotNet`, `-Wix` and `-PackageSource` select local tools and package caches. It runs both test suites, publishes, creates the MSI and portable archives, verifies their payloads and writes SHA256SUMS.txt. It leaves installations and security settings alone.

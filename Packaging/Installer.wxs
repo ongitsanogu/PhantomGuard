@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <?define Version = "0.9.6" ?>
+  <?define Version = "0.9.7" ?>
   <Package Name="PhantomGuard Desktop Preview" Manufacturer="PhantomGuard" Version="$(var.Version)"
            UpgradeCode="4A6D2832-477A-4E1A-9B9E-28D97A151AE4" Scope="perUser" InstallerVersion="500">
     <SummaryInformation Description="Local monitoring and file review for Windows" />

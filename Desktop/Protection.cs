@@ -119,7 +119,7 @@ internal sealed partial class MainWindow
                 on=>FinishSetup(draft with {DefenderWatch=on}))),
             Setting("screen","Sign-in changes","Watch your account’s startup entries.",Switch(draft.StartupWatch,"Sign-in changes",
                 on=>FinishSetup(draft with {StartupWatch=on}))),
-            Rule(),Text("Activity stays local for 30 days by default. This preview uses manual updates and never checks online.",13,Dim,false,true).Space(t:14),
+            Rule(),Text("Activity stays local for 30 days by default. Daily GitHub update checks can be turned off in Settings.",13,Dim,false,true).Space(t:14),
             ActionButton("Back to decoys",()=>EditDecoys(draft,true),bare:true,color:Lavender).Space(t:6));
         bool canStart=draft.Decoys.Length>0||draft.StartupWatch||draft.DefenderWatch;
         if(!canStart)body.Children.Add(Text("Choose at least one monitor to continue.",13,Amber));

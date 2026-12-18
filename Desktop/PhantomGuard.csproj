@@ -9,6 +9,7 @@
  </PropertyGroup>
  <ItemGroup>
   <Using Include="System.IO"/>
+  <EmbeddedResource Include="UpdateKey.txt" LogicalName="PhantomGuard.UpdateKey"/>
   <ProjectReference Include="../Guard/Guard.csproj"/>
   <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7"/>
   <InternalsVisibleTo Include="Checks"/>

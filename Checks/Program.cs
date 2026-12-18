@@ -21,6 +21,9 @@ internal static partial class Program
     [STAThread]
     static int Main(string[] args)
     {
+        if(args is ["--update-checks"])return UpdateChecks.Run();
+        if(args is ["--github-release"])return UpdateChecks.Published().GetAwaiter().GetResult();
+        if(args is ["--verify-release",var folder])return UpdateChecks.VerifyBuild(folder);
         var testDir=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"..","ui-"+Guid.NewGuid().ToString("N")));
         var inbox=Path.Combine(testDir,"Downloads");
         Directory.CreateDirectory(inbox);
@@ -409,6 +412,11 @@ internal static partial class Program
         Capture("quarantine");
         Click("Settings");
         Capture("settings");
+        Require(Includes("Check for updates")&&Includes("View releases")&&Includes(UpdateFeed.Current),"update controls and installed version");
+        Click("Automatic checks on");
+        Require(!UpdateState.Read(Path.Combine(testDir,"updates-v1.json")).Automatic,"daily checks can be disabled");
+        Click("Automatic checks off");
+        Require(UpdateState.Read(Path.Combine(testDir,"updates-v1.json")).Automatic,"daily checks can be enabled");
         Require(Includes("Shortcut ready")&&session.Settings.CanStartInTray,"shortcut and quiet launch");
         Click("Start in tray on");
         Require(!session.Settings.CanStartInTray&&session.Startup.State==StartupState.Registered,"launch dashboard at sign-in");

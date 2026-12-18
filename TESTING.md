@@ -1,5 +1,11 @@
 # PhantomGuard desktop preview · validation notes
 
+## 0.9.7 Preview 1
+
+The release build runs offline update tests for scheduling, ordered preview tags, invalid signatures, tampered content, unexpected origins, unsafe archive entries, backup and rollback. Desktop tests exercise the automatic check switch. The explicit GitHub check reads published metadata only.
+
+Maintainers use [SignUpdate.ps1](Packaging/SignUpdate.ps1) with the verified release folder on the signing account. Include both returned signature comments verbatim in the GitHub release body. The release key is separate from Windows publisher signing. Only the public key belongs in the repository. Loss of the signing account requires a separate trust transition.
+
 ## 0.9.6 Preview 1
 
 Synthetic checks cover ten routine downloads mixed with an actionable event, minimal history, older journal entries, missing signature evidence and independent warning signs. Manual scan reports remain separate. The checks exercise the local journal and notification decisions. Native tray delivery and installation on other machines still require validation.
@@ -80,4 +86,4 @@ Samples were taken at roughly ten-second intervals. This run used the native tra
 3. On isolated hosts only, extend quarantine and recovery checks with harmless sample downloads, including full disks, interrupted writes and failed Windows account recovery. The project fixture is separate from the user's Downloads folder.
 4. Measure false alarms with ordinary search indexing, sync software, backups, antivirus and remote assistance. Measure idle use with every Windows monitor running. Test network privacy with optional checks disabled and with the chosen provider’s policy documented.
 5. The experimental opt-in response sessions can pause a verified process and install temporary path-scoped network filters. Verify identity, process safety, old and new connection handling, system restart and recovery in isolation. Ending an app requires explicit review. Keep unverified behavior out of public protection claims.
-6. Review code signing, trusted distribution and Windows compatibility before a public stable release. This development build is unsigned. No automatic updater or online account is present.
+6. Review Windows publisher signing and compatibility before a public stable release. Test interactive MSI upgrades, portable restart, interrupted transfers, offline behavior and recovery independently. Signing update metadata does not provide Windows publisher trust.

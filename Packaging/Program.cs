@@ -52,7 +52,8 @@ void Zip(string location,string root,IEnumerable<string> paths)
 }
 
 var source=new List<string>{"README.md","TESTING.md","LICENSE","PhantomGuard.slnx","Directory.Build.props",".gitignore","docs/phantomguard.png"};
-source.AddRange(new[]{"SandboxLab/LaunchLab/Synthetic-3076.xml","SandboxLab/LaunchLab/Synthetic-3077.xml"});
+source.AddRange(new[]{"SandboxLab/LaunchLab/Synthetic-3076.xml","SandboxLab/LaunchLab/Synthetic-3077.xml",
+    "Desktop/UpdateKey.txt","Packaging/SignUpdate.ps1"});
 foreach(var project in new[]{"Icon","Checks","EngineChecks","ContainmentChecks","SandboxLab/Control",
     "FileReportChecks","NotificationChecks","Guard","Desktop","Packaging"})
     source.AddRange(Directory.GetFiles(project).Where(name=>Path.GetExtension(name) is ".cs" or ".csproj" or ".xaml" or ".ico" or ".wxs" ||

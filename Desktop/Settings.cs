@@ -63,7 +63,7 @@ internal sealed partial class MainWindow
             Setting("history","Local history","This account stores activity, settings and marker records. Optional checks use recent file and sign-in fingerprints. Other software running as you may be able to read them.",new Border()),
             Setting("net","Connections","Review uses the Windows TCP table. It sends no probes and saves no remote addresses.",new Border(),Blue),
             Setting("shield","Windows antivirus","Scans pass content to Windows. Your antivirus can use its own cloud and sample submission settings.",new Border(),Amber),
-            Text("No account, online lookup, telemetry or update check by PhantomGuard. Exports are saved only where you choose.",13,Dim,false,true).Space(t:8)));
+            Text("Update checks contact GitHub, which receives your IP address. No files, history or telemetry are uploaded. Turn off daily checks in Settings.",13,Dim,false,true).Space(t:8)));
 
     string ReaderStatus()=>!P.Audit?"Off. Requires existing Windows file audit events.":
         !P.Active?"Monitoring paused.":!session.AuditEvents?"Unavailable. No Windows policy was changed.":
@@ -171,6 +171,7 @@ internal sealed partial class MainWindow
     FrameworkElement SettingsPage()
     {
         var layout=Stack();
+        layout.Children.Add(UpdateCard().Space(b:15));
         layout.Children.Add(StartupCard().Space(b:15));
         var prefs=Stack(Text("Desktop",17,White,true).Space(b:6));
         if(!P.Configured)
@@ -234,7 +235,7 @@ internal sealed partial class MainWindow
                 "Remove activity and catch-up fingerprints. Recent files can be checked again.",ActionButton("Clear",ClearHistory,color:Rose)));
         layout.Children.Add(Card(privacy).Space(t:15));
         var manage=Stack(Text("Manage PhantomGuard",17,White,true).Space(b:6),
-            Setting("box","Desktop preview","Manual updates only. There’s no automatic download or update service.",ActionButton("About",About)),
+            Setting("box","Desktop preview","Downloads and installation require your approval.",ActionButton("About",About)),
             Rule(),Setting("refresh","Reset monitoring","Stop startup, remove unchanged decoys and return to setup.",ActionButton("Reset",Reset,color:Rose)),
             Rule(),Setting("power","Quit PhantomGuard","Stops monitoring and closes the tray app.",ActionButton("Quit",quit)));
         layout.Children.Add(Card(manage).Space(t:15));

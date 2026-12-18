@@ -249,7 +249,7 @@ internal sealed partial class MainWindow
         bottom.ColumnDefinitions[0].Width=new GridLength(56,GridUnitType.Star);
         bottom.ColumnDefinitions[1].Width=new GridLength(44,GridUnitType.Star);
         attention=new Border().Space(t:14);
-        var layout=Stack(sky,attention,Text("Quick actions",18,White,true).Space(1,14,0,9),quick,bottom.Space(t:14));
+        var layout=Stack(sky,attention,UpdateBanner(),Text("Quick actions",18,White,true).Space(1,14,0,9),quick,bottom.Space(t:14));
         RefreshOverview();
         return layout;
     }
@@ -442,7 +442,7 @@ internal sealed partial class MainWindow
                 Setting("target","Decoy alerts","A backup or indexer can trigger a read. Review the event before acting.",new Border()),
                 Setting("shield","Download quarantine","Turn on automatic quarantine in Protection. Keep Defender on for real-time blocking. File quarantine can’t stop running apps.",new Border(),Mint),
                 Setting("lock","Your control","History stays on this PC. Quitting stops monitors. Use Settings to remove verified markers.",new Border(),Blue),
-                Text("GPLv3  •  Manual updates only  •  Unsigned preview",12,Dim,false,true).Space(t:9)),
+                Text("GPLv3  •  Updates in Settings  •  Unsigned preview",12,Dim,false,true).Space(t:9)),
             "Windows Security",OpenSecurity);
     }
 }
